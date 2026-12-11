@@ -1,0 +1,11 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /shelves/{shelfId} {
+      allow read: if true;
+      // TEMPORARY until login (Step 12)
+      allow write: if request.time < timestamp.date(2027, 1, 10)
+                   && request.resource.data.books.size() < 400;
+    }
+  }
+}
