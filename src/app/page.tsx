@@ -40,6 +40,12 @@ export default function Home() {
   const browse = items.filter((b) => (!filters.lang || b.lang === filters.lang) && (!category || b.category === category));
 
   const sceneRef = useRef<HTMLDivElement>(null);
+  const pickedAt = useRef(0);
+  useEffect(() => { pickedAt.current = Date.now(); }, [selected]);
+  // Double-click (mouse only) zooms out. Ignored right after zooming in, so the second click of a double-click on a shelf does not undo it.
+  const onDouble = () => {
+    if (selected && window.matchMedia("(pointer: fine)").matches && Date.now() - pickedAt.current > 700) go(null);
+  };
   const canDraw = useSyncExternalStore(never, hasWebGL, () => true);
   const [listView, setListView] = useState(false);
   const [details, setDetails] = useState(false);
@@ -76,7 +82,16 @@ export default function Home() {
       <p lang="en" className="mb-4 text-muted">Every book has a story. Every page has a world.</p>
       {canDraw && <button onClick={() => setListView(!listView)} className="mb-2 min-h-12 rounded-card border border-line px-4">{listView ? "3D view" : "List view"}</button>}
       <div ref={sceneRef}>
-        {show3d && <div className="aspect-[5/4] max-h-[60dvh] w-full lg:aspect-auto lg:h-[60dvh]"><SceneBoundary onError={() => setListView(true)}><Scene selected={selected} onSelect={(id) => go(id)} /></SceneBoundary></div>}
+        {show3d && (
+          <div onDoubleClick={onDouble} className="relative aspect-[5/4] max-h-[60dvh] w-full lg:aspect-auto lg:h-[60dvh]">
+            <SceneBoundary onError={() => setListView(true)}>
+              <Scene selected={selected} onSelect={(id) => go(id)} onBackground={() => selected && go(null)} />
+            </SceneBoundary>
+            {selected && (
+              <button onClick={() => go(null)} aria-label="Zoom out to all shelves" className="absolute right-2 top-2 z-10 min-h-12 rounded-card border border-line bg-bg/90 px-3">⤢ Zoom out</button>
+            )}
+          </div>
+        )}
       </div>
       <ShelfHeader shelfId={selected} book={book} onBack={() => go(null)} onDetails={() => setDetails(true)} />
       {selected && (
