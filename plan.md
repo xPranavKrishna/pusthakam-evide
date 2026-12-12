@@ -6,7 +6,7 @@
 
 ### What changed in v4
 - Layout details added from the photo and rough drawing (Section 4b).
-- Step 0 sizes are **estimates** for now. Steps 1 to 6 are done (see Section 13).
+- Step 0 sizes are **estimates** for now. Steps 1 to 7 are done (see Section 13).
 
 ### What changed in v3
 - **No login for now.** We build the whole site first. Login is added later in **Step 12**.
@@ -772,4 +772,6 @@ service cloud.firestore {
 - Edit functions are written but have no screens yet. The sheet view state comes with Step 7.
 - Step 6 added: `Spines.tsx`, amber highlight, SearchBar, ResultList, location text, list view and no-WebGL fallback.
 - The shelf strip comes with Step 7.
-- **Current next step: Step 7.** This replaces the "Next" line above.
+- Step 7 added: `ShelfHeader`, `ShelfStrip` (cards in shelf order, synced with spines, sideways scroll only), `BookCard` (Details sheet), empty-shelf message, keyboard (Left/Right, Esc).
+- "Add first book" is shown to editors but disabled until Step 8.
+- **Current next step: Step 8** (add, edit, move, delete books). This replaces the "Next" line above.

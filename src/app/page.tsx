@@ -1,8 +1,9 @@
 "use client";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
-import { describeLocation } from "@/lib/describe";
-import { UNITS } from "@/lib/layout";
+import BookCard from "@/components/shelf/BookCard";
+import ShelfHeader from "@/components/shelf/ShelfHeader";
+import ShelfStrip from "@/components/shelf/ShelfStrip";
 import ResultList from "@/components/shelf/ResultList";
 import SearchBar from "@/components/shelf/SearchBar";
 import { search, type Hit } from "@/lib/search";
@@ -29,11 +30,10 @@ export default function Home() {
   const sceneRef = useRef<HTMLDivElement>(null);
   const canDraw = useSyncExternalStore(never, hasWebGL, () => true);
   const [listView, setListView] = useState(false);
+  const [details, setDetails] = useState(false);
   const show3d = canDraw && !listView;
   const book = items.find((b) => b.id === bookId);
   const pick = (b: Hit) => { go(b.shelfId, b.id); sceneRef.current?.scrollIntoView({ block: "start" }); };
-  const [unitId, shelfNo] = selected?.split("-S") ?? [];
-  const title = selected ? `${UNITS.find((u) => u.id === unitId)?.label} · Shelf ${shelfNo}` : "Tap a shelf";
 
   return (
     <main className="mx-auto max-w-xl p-4">
@@ -43,14 +43,9 @@ export default function Home() {
       <div ref={sceneRef}>
         {show3d && <div className="h-[55dvh]"><Scene selected={selected} onSelect={(id) => go(id)} /></div>}
       </div>
-      <div className="my-2 flex min-h-12 items-center justify-between">
-        <div aria-live="polite">
-          {book && <p lang={book.lang} className="font-semibold">{book.title}</p>}
-          <p>{book ? describeLocation(book.shelfId, book.index) : title}</p>
-          {selected && <p className="text-sm text-muted">Left/right as you face the shelf</p>}
-        </div>
-        {selected && <button onClick={() => go(null)} className="min-h-12 rounded-card border border-line px-4">All shelves</button>}
-      </div>
+      <ShelfHeader shelfId={selected} book={book} onBack={() => go(null)} onDetails={() => setDetails(true)} />
+      {selected && <ShelfStrip shelfId={selected} />}
+      <BookCard book={book} open={details} onClose={() => setDetails(false)} />
       <SearchBar />
       {error && <p role="alert" className="mt-4 text-danger">{error}</p>}
       {ready && items.length === 0 && (
