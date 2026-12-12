@@ -784,4 +784,5 @@ service cloud.firestore {
 - Step 9 added: app icons and `manifest.ts`, offline helper `public/sw.js` (only in the production build), large text by default (switch "Large text"), recent searches (last 5), better "Not found" text, "Browse by door" grid, loading placeholders, 3D error safety net (falls back to List view).
 - Not done by me: Lighthouse scores (you run it, see guide), Malayalam button labels (not provided yet).
 - Name changed: heading "പ്രിയപ്പെട്ട പുസ്തകങ്ങൾ" with the caption "Every book has a story. Every page has a world."; home-screen name "പ്രിയം" (house name).
+- Look: heading font is Chilanka (handwriting style, one weight). New icon: amber "പ്ര" on black (bold Manjari), used for favicon, home-screen icons and Apple icon.
 - **Current next step: Step 10** (deploy). This replaces the "Next" line above. This replaces the "Next" line above.

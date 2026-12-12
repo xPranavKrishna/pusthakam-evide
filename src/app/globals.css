@@ -9,6 +9,7 @@
   --color-accent: #ffb800;
   --color-danger: #d92d20;
   --radius-card: 12px;
+  --font-title: var(--font-chilanka), var(--font-ml), serif; /* handwriting style, Malayalam heading */
   --font-sans: var(--font-inter), var(--font-ml), system-ui, sans-serif;
 }
 

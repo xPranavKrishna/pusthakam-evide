@@ -72,7 +72,7 @@ export default function Home() {
   return (
     <main className="mx-auto max-w-xl p-4">
       {AUTH_MODE === "off" && <p className="border-b border-line text-center text-sm text-muted">No login yet</p>}
-      <h1 lang="ml" className="mt-4 text-2xl font-semibold">പ്രിയപ്പെട്ട പുസ്തകങ്ങൾ</h1>
+      <h1 lang="ml" className="mt-4 font-title text-3xl font-normal">പ്രിയപ്പെട്ട പുസ്തകങ്ങൾ</h1>
       <p lang="en" className="mb-4 text-muted">Every book has a story. Every page has a world.</p>
       {canDraw && <button onClick={() => setListView(!listView)} className="mb-2 min-h-12 rounded-card border border-line px-4">{listView ? "3D view" : "List view"}</button>}
       <div ref={sceneRef}>
