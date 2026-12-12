@@ -790,4 +790,5 @@ service cloud.firestore {
 - Zoom out: "⤢ Zoom out" button on the corner of the 3D view, tap the empty wall, double-click (mouse only), plus the old All shelves button, Back and Esc.
 - Fix: double-click (or double-tap on the button) no longer leaves the site. Zoom out is now ignored when already zoomed out, and Back is only used for a history entry made in the same page load.
 - Fix: tapping empty space inside the open shelf no longer zooms out (only tapping outside shelves does), and a quick second tap right after zooming out no longer zooms back in.
+- Icon changed: black "പ്ര" on white (was amber on black). Apple icon and the maskable icon are now full square, so phones do not show black corners.
 - **Current next step: Step 10** (deploy). This replaces the "Next" line above. This replaces the "Next" line above.
