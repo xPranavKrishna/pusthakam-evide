@@ -6,7 +6,7 @@
 
 ### What changed in v4
 - Layout details added from the photo and rough drawing (Section 4b).
-- Step 0 sizes are **estimates** for now. Steps 1 to 7 are done (see Section 13).
+- Step 0 sizes are **estimates** for now. Steps 1 to 8 are done (see Section 13).
 
 ### What changed in v3
 - **No login for now.** We build the whole site first. Login is added later in **Step 12**.
@@ -774,4 +774,9 @@ service cloud.firestore {
 - The shelf strip comes with Step 7.
 - Step 7 added: `ShelfHeader`, `ShelfStrip` (cards in shelf order, synced with spines, sideways scroll only), `BookCard` (Details sheet), empty-shelf message, keyboard (Left/Right, Esc).
 - "Add first book" is shown to editors but disabled until Step 8.
-- **Current next step: Step 8** (add, edit, move, delete books). This replaces the "Next" line above.
+- Note: demo books fill only 12 of 15 shelves, so R1-S3 and R2 are empty. Kept on purpose, to see the empty-shelf view.
+- Step 8 added: `BookForm` (add and edit, zod checks, auto English letters for Malayalam, position choice, duplicate warning, Save / Save & add next / Cancel, asks before closing a changed form), delete with Undo, lend and return, `MoveSheet`, reorder by drag or ◀ ▶ buttons, Export and Import backup (checked with zod), toasts, new book glows.
+- `assertCanWrite()` now really blocks writes when Edit mode is off.
+- Differences from plan: "After book" uses a dropdown only (tapping a spine for it is not built). Form opens as a bottom sheet on phone and a right-side panel on laptop.
+- Known: a book you add on another phone appears here after a moment.
+- **Current next step: Step 9.** This replaces the "Next" line above.

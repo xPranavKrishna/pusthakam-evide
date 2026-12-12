@@ -1,3 +1,5 @@
+import EditGate from "@/components/auth/EditGate";
+import BookActions from "./BookActions";
 import Sheet from "@/components/ui/Sheet";
 import { describeLocation } from "@/lib/describe";
 import type { Hit } from "@/lib/search";
@@ -5,7 +7,9 @@ import type { Hit } from "@/lib/search";
 const Row = ({ label, value }: { label: string; value?: string | number }) =>
   value ? <div className="border-b border-line py-2"><dt className="text-sm text-muted">{label}</dt><dd>{value}</dd></div> : null;
 
-export default function BookCard({ book, open, onClose }: { book?: Hit; open: boolean; onClose: () => void }) {
+type Props = { book?: Hit; open: boolean; onClose: () => void; onEdit: () => void; onMove: () => void };
+
+export default function BookCard({ book, open, onClose, onEdit, onMove }: Props) {
   return (
     <Sheet open={open && !!book} title="Book details" onClose={onClose}>
       {book && (
@@ -27,6 +31,7 @@ export default function BookCard({ book, open, onClose }: { book?: Hit; open: bo
             <Row label="Tags" value={book.tags?.join(", ")} />
             <Row label="Note" value={book.note} />
           </dl>
+          <EditGate><BookActions book={book} onEdit={onEdit} onMove={onMove} onDone={onClose} /></EditGate>
         </div>
       )}
     </Sheet>

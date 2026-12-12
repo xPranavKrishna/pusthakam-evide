@@ -31,4 +31,7 @@ export function useAccess(): Access {
   return { canEdit: AUTH_MODE === "off" && on, user: null, loading: false };
 }
 
-export function assertCanWrite() {}
+// Every write in data.ts calls this first. Step 12 adds the real login check here.
+export function assertCanWrite() {
+  if (!(AUTH_MODE === "off" && read())) throw new Error("Editing is off. Turn on Edit mode first.");
+}

@@ -13,6 +13,7 @@ const GREYS = ["#4a4a4a", "#6b6b6b", "#8c8c8c", "#2f2f2f", "#a8a8a8"];
 export default function Spines({ shelfId }: { shelfId: string }) {
   const books = useStore((s) => s.shelves[shelfId]?.books);
   const bookId = useStore((s) => s.bookId);
+  const fresh = useStore((s) => s.fresh);
   const invalidate = useThree((s) => s.invalidate);
   const ref = useRef<InstancedMesh>(null);
 
@@ -70,9 +71,9 @@ export default function Spines({ shelfId }: { shelfId: string }) {
         <meshStandardMaterial />
       </instancedMesh>
       {found && (
-        <mesh position={[found.x, found.y, 0.07]} scale={[found.w, found.h, 0.2]}>
+        <mesh position={[found.x, found.y, 0.07]} scale={fresh === found.id ? [found.w * 1.4, found.h, 0.3] : [found.w, found.h, 0.2]}>
           <boxGeometry />
-          <meshStandardMaterial color="#ffb800" emissive="#ffb800" emissiveIntensity={0.4} />
+          <meshStandardMaterial color="#ffb800" emissive="#ffb800" emissiveIntensity={fresh === found.id ? 1.5 : 0.4} />
         </mesh>
       )}
     </group>

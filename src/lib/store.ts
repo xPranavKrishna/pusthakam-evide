@@ -5,14 +5,14 @@ import type { Category, ShelfDoc } from "./types";
 type State = {
   shelves: Record<string, ShelfDoc>; items: Hit[]; ready: boolean;
   query: string; lang: "all" | "ml" | "en"; category?: Category;
-  shelfId: string | null; bookId: string | null;
+  shelfId: string | null; bookId: string | null; fresh: string | null;
   setShelves: (s: Record<string, ShelfDoc>) => void;
 };
 
 export const useStore = create<State>((set) => ({
   shelves: {}, items: [], ready: false,
   query: "", lang: "all",
-  shelfId: null, bookId: null,
+  shelfId: null, bookId: null, fresh: null,
   // search index is rebuilt only here
   setShelves: (shelves) => set({ shelves, items: buildIndex(shelves), ready: true }),
 }));

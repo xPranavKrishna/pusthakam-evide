@@ -67,6 +67,15 @@ export const reorderShelf = (shelfId: string, orderedIds: string[]) =>
     s[shelfId].sort((a, b) => rank(a) - rank(b));
   });
 
+// Replaces the shelves found in a backup file
+export async function importShelves(shelves: Record<string, ShelfDoc>) {
+  assertCanWrite();
+  const db = getDb();
+  const batch = writeBatch(db);
+  for (const [id, shelf] of Object.entries(shelves)) batch.set(doc(db, "shelves", id), stripUndefined(shelf));
+  await batch.commit();
+}
+
 export async function seedIfEmpty() {
   assertCanWrite();
   const db = getDb();
