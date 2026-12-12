@@ -785,4 +785,6 @@ service cloud.firestore {
 - Not done by me: Lighthouse scores (you run it, see guide), Malayalam button labels (not provided yet).
 - Name changed: heading "പ്രിയപ്പെട്ട പുസ്തകങ്ങൾ" with the caption "Every book has a story. Every page has a world."; home-screen name "പ്രിയം" (house name).
 - Look: heading font is Chilanka (handwriting style, one weight). New icon: amber "പ്ര" on black (bold Manjari), used for favicon, home-screen icons and Apple icon.
+- Fix: `suppressHydrationWarning` on `<body>` hides the dev-only warning caused by browser extensions (Grammarly) that add attributes to the page.
+- Mobile check (headless Chromium at 320, 360, 390, 740x360 sideways, 768, 1280): no sideways scrolling, no page errors, all buttons at least 44 px. Fixes: 3D box now matches the shelf shape on phones (no wasted grey space), shelf info shortened with buttons in one row, Type dropdown full width, Add-book form footer has 2 buttons (Close at top is the cancel), Malayalam heading line gap fixed. Not tested on a real phone or with the real Chilanka font.
 - **Current next step: Step 10** (deploy). This replaces the "Next" line above. This replaces the "Next" line above.

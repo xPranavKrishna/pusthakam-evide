@@ -38,7 +38,7 @@ function toBook(v: V, old?: Book): Book {
   };
 }
 
-type Props = { shelfId: string; book?: Hit; guardRef: MutableRefObject<() => boolean>; onDone: () => void };
+type Props = { shelfId: string; book?: Hit; guardRef: MutableRefObject<() => boolean>; onDone: () => void };  // Cancel = the sheet's Close button (asks before discarding)
 
 export default function BookForm({ shelfId, book, guardRef, onDone }: Props) {
   const books = useStore((s) => s.shelves[shelfId]?.books) ?? [];
@@ -146,10 +146,9 @@ export default function BookForm({ shelfId, book, guardRef, onDone }: Props) {
           <button type="button" onClick={() => save(dup.v, dup.next, true)} className="mt-2 min-h-12 rounded-card border border-ink px-4">Add anyway</button>
         </div>
       )}
-      <div className="sticky bottom-0 -mx-4 flex flex-wrap gap-2 border-t border-line bg-surface p-4">
+      <div className="sticky bottom-0 -mx-4 flex gap-2 border-t border-line bg-surface p-4">
         <button type="submit" disabled={busy} className="min-h-12 flex-1 rounded-card bg-ink px-4 text-bg disabled:opacity-50">Save</button>
         {!book && <button type="button" disabled={busy} onClick={submit(true)} className="min-h-12 flex-1 rounded-card border border-ink px-4 disabled:opacity-50">Save &amp; add next</button>}
-        <button type="button" onClick={() => { if (!isDirty || window.confirm("Discard unsaved changes?")) onDone(); }} className="min-h-12 rounded-card border border-line px-4">Cancel</button>
       </div>
     </form>
   );

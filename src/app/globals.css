@@ -16,5 +16,5 @@
 html { font-size: 20px; } /* dad mode */
 html[data-compact] { font-size: 16px; }
 body { background: var(--color-bg); color: var(--color-ink); }
-:lang(ml) { line-height: 1.7; }
+@layer base { :lang(ml) { line-height: 1.7; } } /* in a layer, so classes like leading-snug can override it */
 :focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }

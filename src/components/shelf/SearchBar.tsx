@@ -23,7 +23,7 @@ export default function SearchBar() {
         {LANGS.map(([id, label]) => (
           <button key={id} onClick={() => useStore.setState({ lang: id })} aria-pressed={lang === id} className={`min-h-12 rounded-full border px-4 ${lang === id ? "border-ink bg-ink text-bg" : "border-line"}`}>{label}</button>
         ))}
-        <select aria-label="Category" value={category ?? ""} onChange={(e) => useStore.setState({ category: (e.target.value || undefined) as Category | undefined })} className="min-h-12 max-w-full rounded-card border border-line px-3">
+        <select aria-label="Category" value={category ?? ""} onChange={(e) => useStore.setState({ category: (e.target.value || undefined) as Category | undefined })} className="min-h-12 w-full rounded-card border border-line px-3">
           <option value="">All categories</option>
           {CATEGORIES.map((c) => <option key={c}>{c}</option>)}
         </select>
