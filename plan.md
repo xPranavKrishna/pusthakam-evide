@@ -6,7 +6,7 @@
 
 ### What changed in v4
 - Layout details added from the photo and rough drawing (Section 4b).
-- Step 0 sizes are **estimates** for now. Steps 1 to 5 are done (see Section 13).
+- Step 0 sizes are **estimates** for now. Steps 1 to 6 are done (see Section 13).
 
 ### What changed in v3
 - **No login for now.** We build the whole site first. Login is added later in **Step 12**.
@@ -770,4 +770,6 @@ service cloud.firestore {
 - Fixed the Step 4 crash for compartments with no books.
 - Step 5 added: Firebase project `pusthakam-evide`, rules (expire 10 Jan 2027), `access.ts`, edit mode, `data.ts`, store, URL sync.
 - Edit functions are written but have no screens yet. The sheet view state comes with Step 7.
-- **Current next step: Step 6** (book spines and highlight). This replaces the "Next" line above.
+- Step 6 added: `Spines.tsx`, amber highlight, SearchBar, ResultList, location text, list view and no-WebGL fallback.
+- The shelf strip comes with Step 7.
+- **Current next step: Step 7.** This replaces the "Next" line above.

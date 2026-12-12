@@ -1,10 +1,10 @@
 import { create } from "zustand";
 import { buildIndex, type Hit } from "./search";
-import type { ShelfDoc } from "./types";
+import type { Category, ShelfDoc } from "./types";
 
 type State = {
   shelves: Record<string, ShelfDoc>; items: Hit[]; ready: boolean;
-  query: string; lang: "all" | "ml" | "en";
+  query: string; lang: "all" | "ml" | "en"; category?: Category;
   shelfId: string | null; bookId: string | null;
   setShelves: (s: Record<string, ShelfDoc>) => void;
 };

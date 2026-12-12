@@ -5,6 +5,7 @@ import { Color, Object3D, type InstancedMesh } from "three";
 import { TOTAL, UNITS, WINDOW, type Unit } from "@/lib/layout";
 import Box from "./Box";
 import Door from "./Door";
+import Spines from "./Spines";
 import { Fade } from "./fade";
 
 const COLORS = ["#7a2e25", "#2f5d46", "#27476e", "#c98a2e", "#3b3b3b", "#b9a888", "#b4524a", "#4a8a8c"];
@@ -16,21 +17,21 @@ const levels = (u: Unit) => Array.from({ length: u.shelves }, (_, i) => {
 
 // Decoration only. Top compartments keep the upper level empty, like the photo.
 const DECOR = UNITS.flatMap((u) => levels(u).filter((l) => !(u.id[0] === "T" && l.no === 1)).flatMap((l) => {
-  const out: { unit: string; x: number; y: number; w: number; h: number; c: string }[] = [];
+  const out: { level: string; unit: string; x: number; y: number; w: number; h: number; c: string }[] = [];
   let x = u.x - u.w / 2 + 0.05;
   for (let i = 0; x < u.x + u.w / 2 - 0.1; i++) {
     const r = Math.abs(Math.sin((i + 1) * 12.9 + l.bottom * 78.2 + u.x * 37.7));
     const w = 0.02 + r * 0.025;
     const h = Math.min(l.h - 0.06, 0.18 + ((r * 7) % 1) * 0.07);
-    out.push({ unit: u.id, x: x + w / 2, y: l.bottom + 0.012 + h / 2, w, h, c: COLORS[Math.floor(r * 97) % COLORS.length] });
+    out.push({ level: l.id, unit: u.id, x: x + w / 2, y: l.bottom + 0.012 + h / 2, w, h, c: COLORS[Math.floor(r * 97) % COLORS.length] });
     x += w + 0.004;
   }
   return out;
 }));
 
-function Books({ unit }: { unit: string }) {
+function Books({ unit, skip }: { unit: string; skip: string | null }) {
   const fade = useContext(Fade);
-  const books = DECOR.filter((b) => b.unit === unit);
+  const books = DECOR.filter((b) => b.unit === unit && b.level !== skip);
   const ref = useRef<InstancedMesh>(null);
   const invalidate = useThree((s) => s.invalidate);
   useLayoutEffect(() => {
@@ -85,16 +86,16 @@ export default function ShelfModel({ selected, onSelect }: { selected: string | 
       {UNITS.map((u) => (
         <Fade.Provider key={u.id} value={selected?.startsWith(`${u.id}-`) ? 1 : rest}>
         <group>
-          <Books unit={u.id} />
+          <Books unit={u.id} skip={selected} />
           <Box p={[u.x, u.y, -D / 2]} s={[u.w, u.h, 0.01]} color="#eeeeee" />
           {[-1, 1].map((k) => <Box key={`s${k}`} p={[u.x + k * (u.w / 2 - 0.015), u.y, 0]} s={[0.03, u.h, D]} edges />)}
           {[-1, 1].map((k) => <Box key={`t${k}`} p={[u.x, u.y + k * (u.h / 2 - 0.012), 0]} s={[u.w, 0.024, D]} edges />)}
           {levels(u).map((l) => (
             <group key={l.id}>
               <Box p={[u.x, l.bottom, 0]} s={[u.w - 0.04, 0.022, D - 0.03]} edges />
-              <mesh position={[u.x, l.bottom + l.h / 2, D / 2 + 0.05]} onClick={(e) => { if (e.delta > 8) return; e.stopPropagation(); onSelect(l.id); }}>
+              <mesh position={[u.x, l.bottom + l.h / 2, D / 2 + 0.05]} onClick={selected === l.id ? undefined : (e) => { if (e.delta > 8) return; e.stopPropagation(); onSelect(l.id); }}>
                 <planeGeometry args={[u.w, l.h]} />
-                <meshBasicMaterial color="#ffb800" transparent opacity={selected === l.id ? 0.1 : 0} depthWrite={false} />
+                <meshBasicMaterial color="#ffb800" transparent opacity={0} depthWrite={false} />
               </mesh>
             </group>
           ))}
@@ -105,6 +106,7 @@ export default function ShelfModel({ selected, onSelect }: { selected: string | 
         </group>
         </Fade.Provider>
       ))}
+      {selected && <Spines shelfId={selected} />}
       <Fade.Provider value={selected?.startsWith("TC") ? 1 : rest}>
       <Award x={-0.28} />
       <Box p={[0, 0.82, 0.05]} s={[0.22, 0.34, 0.03]} color="#a8622f" />

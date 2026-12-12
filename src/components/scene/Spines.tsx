@@ -1,0 +1,80 @@
+"use client";
+import { useLayoutEffect, useMemo, useRef } from "react";
+import { useThree } from "@react-three/fiber";
+import { Color, Object3D, type InstancedMesh } from "three";
+import { UNITS } from "@/lib/layout";
+import { useStore } from "@/lib/store";
+import { go } from "@/lib/urlState";
+
+const hash = (s: string) => [...s].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7);
+const GREYS = ["#4a4a4a", "#6b6b6b", "#8c8c8c", "#2f2f2f", "#a8a8a8"];
+
+// Real books of ONE shelf, left to right
+export default function Spines({ shelfId }: { shelfId: string }) {
+  const books = useStore((s) => s.shelves[shelfId]?.books);
+  const bookId = useStore((s) => s.bookId);
+  const invalidate = useThree((s) => s.invalidate);
+  const ref = useRef<InstancedMesh>(null);
+
+  const spines = useMemo(() => {
+    const [unitId, no] = shelfId.split("-S");
+    const u = UNITS.find((x) => x.id === unitId)!;
+    const gap = u.h / u.shelves;
+    const bottom = u.y + u.h / 2 - Number(no) * gap;
+    const list = books ?? [];
+    const widths = list.map((b) => 0.02 + (hash(b.id) % 31) / 1000);
+    const scale = Math.min(1, (u.w - 0.08) / widths.reduce((a, w) => a + w + 0.003, 0));
+    let x = u.x - u.w / 2 + 0.04;
+    return list.map((b, i) => {
+      const w = widths[i] * scale;
+      const h = Math.min(gap - 0.05, 0.18 + (hash(b.id) % 7) / 100);
+      const spine = { id: b.id, x: x + w / 2, y: bottom + 0.012 + h / 2, w, h, c: GREYS[hash(b.id) % GREYS.length] };
+      x += w + 0.003 * scale;
+      return spine;
+    });
+  }, [books, shelfId]);
+
+  useLayoutEffect(() => {
+    const m = ref.current;
+    if (!m) return;
+    const o = new Object3D();
+    spines.forEach((s, i) => {
+      const hidden = s.id === bookId; // drawn separately in amber
+      o.position.set(s.x, s.y, 0);
+      o.scale.set(hidden ? 0 : s.w, hidden ? 0 : s.h, hidden ? 0 : 0.2);
+      o.updateMatrix();
+      m.setMatrixAt(i, o.matrix);
+      m.setColorAt(i, new Color(s.c));
+    });
+    m.instanceMatrix.needsUpdate = true;
+    if (m.instanceColor) m.instanceColor.needsUpdate = true;
+    m.computeBoundingSphere(); // needed for taps
+    invalidate();
+  }, [spines, bookId, invalidate]);
+
+  if (!spines.length) return null;
+  const found = spines.find((s) => s.id === bookId);
+  return (
+    <group>
+      <instancedMesh
+        key={spines.length}
+        ref={ref}
+        args={[undefined, undefined, spines.length]}
+        onClick={(e) => {
+          if (e.delta > 8 || e.instanceId === undefined) return;
+          e.stopPropagation();
+          go(shelfId, spines[e.instanceId].id);
+        }}
+      >
+        <boxGeometry />
+        <meshStandardMaterial />
+      </instancedMesh>
+      {found && (
+        <mesh position={[found.x, found.y, 0.07]} scale={[found.w, found.h, 0.2]}>
+          <boxGeometry />
+          <meshStandardMaterial color="#ffb800" emissive="#ffb800" emissiveIntensity={0.4} />
+        </mesh>
+      )}
+    </group>
+  );
+}
