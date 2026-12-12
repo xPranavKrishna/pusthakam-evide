@@ -6,7 +6,7 @@
 
 ### What changed in v4
 - Layout details added from the photo and rough drawing (Section 4b).
-- Step 0 sizes are **estimates** for now. Steps 1 to 8 are done (see Section 13).
+- Step 0 sizes are **estimates** for now. Steps 1 to 9 are done (see Section 13).
 
 ### What changed in v3
 - **No login for now.** We build the whole site first. Login is added later in **Step 12**.
@@ -781,4 +781,6 @@ service cloud.firestore {
 - Known: a book you add on another phone appears here after a moment.
 - Fix: language buttons (All / മലയാളം / English / Other) and the type filter now also work without search text (they list matching books).
 - Fix: active language/type filters are shown above the results with a "Clear filters" button; result count shown; old and new Malayalam chillu spellings match in search.
-- **Current next step: Step 9.** This replaces the "Next" line above.
+- Step 9 added: app icons and `manifest.ts`, offline helper `public/sw.js` (only in the production build), large text by default (switch "Large text"), recent searches (last 5), better "Not found" text, "Browse by door" grid, loading placeholders, 3D error safety net (falls back to List view).
+- Not done by me: Lighthouse scores (you run it, see guide), Malayalam button labels (not provided yet).
+- **Current next step: Step 10** (deploy). This replaces the "Next" line above. This replaces the "Next" line above.

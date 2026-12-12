@@ -6,6 +6,9 @@ import BookForm from "@/components/forms/BookForm";
 import MoveSheet from "@/components/shelf/MoveSheet";
 import Sheet from "@/components/ui/Sheet";
 import { downloadBackup, parseBackup } from "@/lib/backup";
+import DoorGrid from "@/components/shelf/DoorGrid";
+import SceneBoundary from "@/components/scene/SceneBoundary";
+import { addRecent, setLargeText, useLargeText, useRecent } from "@/lib/local";
 import BookCard from "@/components/shelf/BookCard";
 import ShelfHeader from "@/components/shelf/ShelfHeader";
 import ShelfStrip from "@/components/shelf/ShelfStrip";
@@ -18,7 +21,7 @@ import { importShelves, seedIfEmpty, subscribeShelves } from "@/lib/data";
 import { useStore } from "@/lib/store";
 import { go, useUrlSync } from "@/lib/urlState";
 
-const Scene = dynamic(() => import("@/components/scene/Scene"), { ssr: false });
+const Scene = dynamic(() => import("@/components/scene/Scene"), { ssr: false, loading: () => <div className="h-full animate-pulse rounded-card bg-surface" aria-label="Loading 3D shelf" /> });
 
 let webgl: boolean | undefined;
 const hasWebGL = () => (webgl ??= !!document.createElement("canvas").getContext("webgl2"));
@@ -40,6 +43,15 @@ export default function Home() {
   const canDraw = useSyncExternalStore(never, hasWebGL, () => true);
   const [listView, setListView] = useState(false);
   const [details, setDetails] = useState(false);
+  const [searchKey, setSearchKey] = useState(0);
+  const recent = useRecent();
+  const large = useLargeText();
+  useEffect(() => { document.documentElement.toggleAttribute("data-compact", !large); }, [large]);
+  useEffect(() => {
+    if (query.trim().length < 2 || results.length === 0) return;
+    const t = setTimeout(() => addRecent(query.trim()), 1200);
+    return () => clearTimeout(t);
+  }, [query, results.length]);
   const [form, setForm] = useState<{ book?: Hit } | null>(null);
   const [moving, setMoving] = useState(false);
   const guard = useRef<() => boolean>(() => false);
@@ -63,7 +75,7 @@ export default function Home() {
       <h1 className="my-4 text-2xl font-semibold">Our Library</h1>
       {canDraw && <button onClick={() => setListView(!listView)} className="mb-2 min-h-12 rounded-card border border-line px-4">{listView ? "3D view" : "List view"}</button>}
       <div ref={sceneRef}>
-        {show3d && <div className="h-[55dvh]"><Scene selected={selected} onSelect={(id) => go(id)} /></div>}
+        {show3d && <div className="h-[55dvh]"><SceneBoundary onError={() => setListView(true)}><Scene selected={selected} onSelect={(id) => go(id)} /></SceneBoundary></div>}
       </div>
       <ShelfHeader shelfId={selected} book={book} onBack={() => go(null)} onDetails={() => setDetails(true)} />
       {selected && (
@@ -80,7 +92,14 @@ export default function Home() {
           <BookForm shelfId={(form.book?.shelfId ?? selected)!} book={form.book} guardRef={guard} onDone={() => setForm(null)} />
         )}
       </Sheet>
-      <SearchBar />
+      <SearchBar key={searchKey} />
+      {!query && recent.length > 0 && (
+        <div className="mt-3 flex flex-wrap gap-2" aria-label="Recent searches">
+          {recent.map((r) => (
+            <button key={r} onClick={() => { useStore.setState({ query: r }); setSearchKey((k) => k + 1); }} className="min-h-12 rounded-full border border-line px-4">{r}</button>
+          ))}
+        </div>
+      )}
       {filtering && (
         <p className="mt-3 flex flex-wrap items-center gap-2 text-sm">
           Filter on: {lang !== "all" && <b>{{ ml: "മലയാളം", en: "English", other: "Other" }[lang]}</b>} {category && <b>{category}</b>}
@@ -88,6 +107,8 @@ export default function Home() {
         </p>
       )}
       {query && results.length > 0 && <p className="mt-2 text-sm text-muted">{results.length} found</p>}
+      {!ready && !error && <div aria-hidden className="mt-6 space-y-3">{[0, 1, 2].map((i) => <div key={i} className="h-16 animate-pulse rounded-card bg-surface" />)}</div>}
+      {ready && !selected && !query && !filtering && <DoorGrid />}
       {error && <p role="alert" className="mt-4 text-danger">{error}</p>}
       {ready && items.length === 0 && (
         <div className="mt-6 text-muted">
@@ -97,12 +118,16 @@ export default function Home() {
           </EditGate>
         </div>
       )}
-      {query && results.length === 0 && <p className="mt-6 text-muted">Not found.</p>}
+      {query && results.length === 0 && <p className="mt-6 text-muted">Not found. Try fewer letters, the author name, or English spelling.</p>}
       {!query && filtering && browse.length === 0 && <p className="mt-6 text-muted">No books with this filter.</p>}
       <ResultList books={query ? results : show3d && !filtering ? [] : browse} onPick={pick} />
       <label className="mt-10 flex min-h-12 items-center gap-3 text-muted">
         <input type="checkbox" checked={canEdit} onChange={(e) => setEditMode(e.target.checked)} className="size-5" />
         Edit mode
+      </label>
+      <label className="flex min-h-12 items-center gap-3 text-muted">
+        <input type="checkbox" checked={large} onChange={(e) => setLargeText(e.target.checked)} className="size-5" />
+        Large text
       </label>
       <EditGate>
         <div className="mt-2 flex flex-wrap gap-2">
