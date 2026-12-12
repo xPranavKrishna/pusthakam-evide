@@ -81,6 +81,13 @@ export default function Home() {
         )}
       </Sheet>
       <SearchBar />
+      {filtering && (
+        <p className="mt-3 flex flex-wrap items-center gap-2 text-sm">
+          Filter on: {lang !== "all" && <b>{{ ml: "മലയാളം", en: "English", other: "Other" }[lang]}</b>} {category && <b>{category}</b>}
+          <button onClick={() => useStore.setState({ lang: "all", category: undefined })} className="min-h-12 rounded-card border border-line px-4">Clear filters</button>
+        </p>
+      )}
+      {query && results.length > 0 && <p className="mt-2 text-sm text-muted">{results.length} found</p>}
       {error && <p role="alert" className="mt-4 text-danger">{error}</p>}
       {ready && items.length === 0 && (
         <div className="mt-6 text-muted">

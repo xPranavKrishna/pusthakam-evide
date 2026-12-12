@@ -1,8 +1,11 @@
 import Fuse from "fuse.js";
 import type { Book, Category, Lang, ShelfDoc } from "./types";
 
+const CHILLU: Record<string, string> = { ണ: "ൺ", ന: "ൻ", ര: "ർ", ല: "ൽ", ള: "ൾ", ക: "ൿ" };
+
+// Old-style chillu (letter + virama + joiner) becomes the single chillu letter, so both keyboards match
 export const norm = (s: string) =>
-  s.normalize("NFC").replace(/[\u200c\u200d]/g, "").toLowerCase()
+  s.normalize("NFC").replace(/([ണനരലളക])\u0d4d\u200d/g, (_, c) => CHILLU[c]).replace(/[\u200c\u200d]/g, "").toLowerCase()
     .normalize("NFD").replace(/[\u0300-\u036f]/g, "").normalize("NFC").trim();
 
 export type Hit = Book & { shelfId: string; index: number };

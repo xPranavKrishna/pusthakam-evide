@@ -780,4 +780,5 @@ service cloud.firestore {
 - Differences from plan: "After book" uses a dropdown only (tapping a spine for it is not built). Form opens as a bottom sheet on phone and a right-side panel on laptop.
 - Known: a book you add on another phone appears here after a moment.
 - Fix: language buttons (All / മലയാളം / English / Other) and the type filter now also work without search text (they list matching books).
+- Fix: active language/type filters are shown above the results with a "Clear filters" button; result count shown; old and new Malayalam chillu spellings match in search.
 - **Current next step: Step 9.** This replaces the "Next" line above.
