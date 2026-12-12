@@ -93,7 +93,8 @@ export default function ShelfModel({ selected, onSelect }: { selected: string | 
           {levels(u).map((l) => (
             <group key={l.id}>
               <Box p={[u.x, l.bottom, 0]} s={[u.w - 0.04, 0.022, D - 0.03]} edges />
-              <mesh position={[u.x, l.bottom + l.h / 2, D / 2 + 0.05]} onClick={selected === l.id ? undefined : (e) => { if (e.delta > 8) return; e.stopPropagation(); onSelect(l.id); }}>
+              <mesh position={[u.x, l.bottom + l.h / 2, D / 2 + 0.05]} // the open shelf still "catches" taps (empty handler, no stopPropagation), so spines behind it work and a tap inside it does not count as "tapped the wall"
+              onClick={selected === l.id ? () => {} : (e) => { if (e.delta > 8) return; e.stopPropagation(); onSelect(l.id); }}>
                 <planeGeometry args={[u.w, l.h]} />
                 <meshBasicMaterial color="#ffb800" transparent opacity={0} depthWrite={false} />
               </mesh>

@@ -788,4 +788,6 @@ service cloud.firestore {
 - Fix: `suppressHydrationWarning` on `<body>` hides the dev-only warning caused by browser extensions (Grammarly) that add attributes to the page.
 - Mobile check (headless Chromium at 320, 360, 390, 740x360 sideways, 768, 1280): no sideways scrolling, no page errors, all buttons at least 44 px. Fixes: 3D box now matches the shelf shape on phones (no wasted grey space), shelf info shortened with buttons in one row, Type dropdown full width, Add-book form footer has 2 buttons (Close at top is the cancel), Malayalam heading line gap fixed. Not tested on a real phone or with the real Chilanka font.
 - Zoom out: "⤢ Zoom out" button on the corner of the 3D view, tap the empty wall, double-click (mouse only), plus the old All shelves button, Back and Esc.
+- Fix: double-click (or double-tap on the button) no longer leaves the site. Zoom out is now ignored when already zoomed out, and Back is only used for a history entry made in the same page load.
+- Fix: tapping empty space inside the open shelf no longer zooms out (only tapping outside shelves does), and a quick second tap right after zooming out no longer zooms back in.
 - **Current next step: Step 10** (deploy). This replaces the "Next" line above. This replaces the "Next" line above.

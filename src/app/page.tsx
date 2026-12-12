@@ -85,7 +85,7 @@ export default function Home() {
         {show3d && (
           <div onDoubleClick={onDouble} className="relative aspect-[5/4] max-h-[60dvh] w-full lg:aspect-auto lg:h-[60dvh]">
             <SceneBoundary onError={() => setListView(true)}>
-              <Scene selected={selected} onSelect={(id) => go(id)} onBackground={() => selected && go(null)} />
+              <Scene selected={selected} onSelect={(id) => { if (!selected && Date.now() - pickedAt.current < 500) return; go(id); }} onBackground={() => selected && go(null)} />
             </SceneBoundary>
             {selected && (
               <button onClick={() => go(null)} aria-label="Zoom out to all shelves" className="absolute right-2 top-2 z-10 min-h-12 rounded-card border border-line bg-bg/90 px-3">⤢ Zoom out</button>

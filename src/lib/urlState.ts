@@ -19,12 +19,21 @@ function urlFor(shelfId: string | null, bookId?: string) {
   return url;
 }
 
-// One history entry for "zoomed in", so Back always returns to the full shelf.
+// New value on every page load, so a "zoomed" mark left over from before a reload is never trusted
+const SESSION = Math.random().toString(36).slice(2);
+
+// One history entry for "zoomed in", so Back returns to the full shelf.
 export function go(shelfId: string | null, bookId?: string) {
-  const zoomed = window.history.state?.zoomed;
-  if (!shelfId && zoomed) return window.history.back();
-  const method = shelfId && !useStore.getState().shelfId ? "pushState" : "replaceState";
-  const state = method === "pushState" ? { zoomed: true } : shelfId ? window.history.state : null;
+  const now = useStore.getState();
+  // Already zoomed out: do nothing. A double-click sends several zoom-out calls, and each Back would leave the site.
+  if (!shelfId && !now.shelfId) return;
+  const own = window.history.state?.zoomed === SESSION; // we pushed this entry in this page load
+  if (!shelfId && own) {
+    useStore.setState({ shelfId: null, bookId: null }); // mark zoomed out now, so a second call returns above
+    return window.history.back();
+  }
+  const method = shelfId && !now.shelfId ? "pushState" : "replaceState";
+  const state = method === "pushState" ? { zoomed: SESSION } : shelfId && own ? window.history.state : null;
   window.history[method](state, "", urlFor(shelfId, bookId));
   readUrl();
 }
