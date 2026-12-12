@@ -4,7 +4,7 @@ import type { Category, ShelfDoc } from "./types";
 
 type State = {
   shelves: Record<string, ShelfDoc>; items: Hit[]; ready: boolean;
-  query: string; lang: "all" | "ml" | "en"; category?: Category;
+  query: string; lang: "all" | "ml" | "en" | "other"; category?: Category;
   shelfId: string | null; bookId: string | null; fresh: string | null;
   setShelves: (s: Record<string, ShelfDoc>) => void;
 };

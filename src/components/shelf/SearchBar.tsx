@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { useStore } from "@/lib/store";
 import { CATEGORIES, type Category } from "@/lib/types";
 
-const LANGS = [["all", "All"], ["ml", "മലയാളം"], ["en", "English"]] as const;
+const LANGS = [["all", "All"], ["ml", "മലയാളം"], ["en", "English"], ["other", "Other"]] as const;
 
 export default function SearchBar() {
   const { lang, category } = useStore();

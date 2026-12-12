@@ -30,7 +30,11 @@ export default function Home() {
   const [error, setError] = useState("");
   useUrlSync();
   useEffect(() => subscribeShelves(setShelves, (e) => setError(e.message)), [setShelves]);
-  const results = search(items, query, { lang: lang === "all" ? undefined : lang, category });
+  const filters = { lang: lang === "all" ? undefined : lang, category };
+  const results = search(items, query, filters);
+  const filtering = lang !== "all" || !!category;
+  // no search text: browse by the chosen language / type
+  const browse = items.filter((b) => (!filters.lang || b.lang === filters.lang) && (!category || b.category === category));
 
   const sceneRef = useRef<HTMLDivElement>(null);
   const canDraw = useSyncExternalStore(never, hasWebGL, () => true);
@@ -87,7 +91,8 @@ export default function Home() {
         </div>
       )}
       {query && results.length === 0 && <p className="mt-6 text-muted">Not found.</p>}
-      <ResultList books={query ? results : show3d ? [] : items} onPick={pick} />
+      {!query && filtering && browse.length === 0 && <p className="mt-6 text-muted">No books with this filter.</p>}
+      <ResultList books={query ? results : show3d && !filtering ? [] : browse} onPick={pick} />
       <label className="mt-10 flex min-h-12 items-center gap-3 text-muted">
         <input type="checkbox" checked={canEdit} onChange={(e) => setEditMode(e.target.checked)} className="size-5" />
         Edit mode
