@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Our Library",
-    short_name: "Library",
+    name: "പ്രിയപ്പെട്ട പുസ്തകങ്ങൾ",
+    short_name: "പ്രിയം",
     description: "Find any book on the shelf",
     start_url: "/",
     display: "standalone",

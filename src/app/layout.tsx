@@ -7,7 +7,7 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-inter", display: "swap" });
 const ml = Noto_Sans_Malayalam({ subsets: ["malayalam", "latin"], weight: ["400", "500", "600"], variable: "--font-ml", display: "swap" });
 
-export const metadata: Metadata = { title: "Our Library", description: "Find any book on the shelf", icons: { apple: "/icon-192.png" } };
+export const metadata: Metadata = { title: "പ്രിയപ്പെട്ട പുസ്തകങ്ങൾ", description: "Find any book on the shelf", icons: { apple: "/icon-192.png" } };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#0a0a0a" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
