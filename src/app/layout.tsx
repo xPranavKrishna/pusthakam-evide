@@ -15,7 +15,7 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, them
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${inter.variable} ${ml.variable} ${title.variable}`}>
-      <body>{children}<Toaster position="top-center" /><ServiceWorker /></body>
+      <body suppressHydrationWarning>{children}<Toaster position="top-center" /><ServiceWorker /></body>
     </html>
   );
 }
