@@ -1,8 +1,11 @@
-# 3D Library Finder — Complete Build Plan (v4)
+# 3D Library Finder — Complete Build Plan (v5)
 
 **Goal:** A clean white-and-black website where dad types a book name (Malayalam or English), and the 3D shelf shows exactly which door, which shelf, and which position. Tap any shelf and it zooms in so only that shelf fills the screen, with the book highlighted, and the owner can add, edit and move books right there. Great on mobile (main use) and laptop.
 
 **Status:** Logic reviewed twice. Library versions checked live on npm on **6 Dec 2026**.
+
+### What changed in v5
+- New Step 13 (keep the shelf true): putting away, "Not here?", "Found it here", last confirmed, voice, photo check. Reason: dad only opens the site when a book is missing or when shelving, and shelves cannot be changed (no stickers or NFC).
 
 ### What changed in v4
 - Layout details added from the photo and rough drawing (Section 4b).
@@ -626,7 +629,7 @@ Build the editor features (visible only when useAccess().canEdit is true, wrap i
 
 **Final acceptance test**
 - [ ] Dad finds 10 random books in under 15 seconds each
-- [ ] Zoom works on every shelf (all 16)
+- [ ] Zoom works on every shelf (all 15)
 - [ ] Add, edit, move, delete all work on the live site (with Edit mode on)
 - [ ] Edit mode is off by default on dad's phone, and the dev banner is visible
 - [ ] Offline search works
@@ -637,8 +640,8 @@ Build the editor features (visible only when useAccess().canEdit is true, wrap i
 
 ### Step 11 — Phase 2 (only after dad is happily using it)
 
-1. **Photo-to-books** (only **after login exists**): photo of a shelf, Claude vision reads the spines (including Malayalam), you review and save. API key stays in a Vercel server env var. Needs an admin check, otherwise strangers could run up your bill.
-2. **Voice search** (check Malayalam support on dad's phone).
+1. **Photo-to-books** (only **after login exists**; the "Check this shelf" comparison is in Step 13e): photo of a shelf, Claude vision reads the spines (including Malayalam), you review and save. API key stays in a Vercel server env var. Needs an admin check, otherwise strangers could run up your bill.
+2. **Voice search** (see Step 13d; check Malayalam support on dad's phone).
 3. **Malayalam version of location sentence** and Malayalam button labels.
 4. **Borrowed tracking** filter and history.
 5. **QR sticker** on the shelf that opens the site.
@@ -690,6 +693,33 @@ service cloud.firestore {
 **Then:** set `NEXT_PUBLIC_AUTH_MODE=firebase` and `NEXT_PUBLIC_EDITOR_UIDS=...` in Vercel, redeploy, publish the rules.
 
 **Test:** logged out = no edit buttons AND a direct write from the browser console is denied. Logged in as you = everything works. A second account that is not in the list = denied.
+
+---
+
+### Step 13 — Keep the shelf true (how dad really uses the site)
+
+**Why:** Dad opens the site mostly when a book is **not found** or when he is **putting a book away**. He will not tap "lend" and "return" every time. So the app should fix itself **at the moment he is already using it**. No stickers, NFC or shelf changes (not allowed on the shelves). He uses a **phone or tablet** (both have a camera and microphone).
+
+**Build order:** 13a, 13b, 13c need no AI and no login. 13d is a small bonus. 13e needs Step 12 first.
+
+**13a. Putting a book away (2 taps).** Home button "Putting a book away". Search the book, tap the shelf it went on, done. It uses the existing move function and puts the book at the end of that shelf (he can say "after which book" only if he wants).
+
+**13b. "Not here?" and "Found it here".** On the book card and shelf header: **Not here?** shows where to look, in this order: same shelf, shelves above and below it in the same compartment, the other shelves of that door, then the nearest compartments. Each place has a **Found it here** button that moves the book there with one tap. A small "I looked, nothing" check-off helps him keep track.
+
+**13c. "Last confirmed" on every book.** New optional field `seenAt` (a time). It is updated on add, edit, move, putting away, "Found it here" and a new **Still here** button. The app shows "Seen 2 days ago" or "Not checked for 6 months", and old data is shown as less sure (never claims a spot with full confidence).
+
+**13d. Voice search (bonus).** A microphone button on the search box using the browser's speech feature (Malayalam: `ml-IN`). Hide the button if the browser does not support it. Test with real book names on dad's device first.
+
+**13e. "Check this shelf" photo scan (after Step 12).** Open the door, take one photo straight on. The server asks Claude vision to read the spines left to right (use "?" when unreadable). The app compares with the saved list and shows differences ("3 books look out of order"). Dad or you review, then tap **Apply**. It never changes data by itself. Unreadable books stay where they are. Needs login so strangers cannot use the API credits, and photos must be resized on the phone first.
+
+**Prompt for 13a to 13c:**
+```
+Read plan.md (Step 13) and src/lib/data.ts. Add optional seenAt?: number to Book and to the backup schema.
+Set seenAt in addBook, updateBook, moveBook. Build: (1) "Putting a book away" flow on the home page (search, tap shelf,
+moveBook to the end); (2) "Not here?" list of places to check in the order described, each with "Found it here"
+(moveBook); (3) a "Still here" button, and "Seen ... ago" text on the book card, with older than 6 months shown muted.
+Big buttons (min 56px), no new packages. Write tests for the "places to check" ordering function.
+```
 
 ---
 
@@ -791,4 +821,7 @@ service cloud.firestore {
 - Fix: double-click (or double-tap on the button) no longer leaves the site. Zoom out is now ignored when already zoomed out, and Back is only used for a history entry made in the same page load.
 - Fix: tapping empty space inside the open shelf no longer zooms out (only tapping outside shelves does), and a quick second tap right after zooming out no longer zooms back in.
 - Icon changed: black "പ്ര" on white (was amber on black). Apple icon and the maskable icon are now full square, so phones do not show black corners.
+- Titles on spines: the open shelf shows each book title sideways on its spine (white on dark, dark on light; amber book is dark text), plus one small white label above the found book. The full view stays plain colour blocks. Label is a normal page element placed by projecting the 3D point (the drei Html helper did not render here).
+- Decisions: no stickers or NFC (shelves cannot be changed); dad uses a phone or tablet, both with a camera. Added Step 13 to the plan.
+- Step 10 prepared: `.env.example`, `robots.ts` and a noindex tag (private site), README refreshed with a Deploy section. The Vercel and Firebase clicks are done by you (see the guide).
 - **Current next step: Step 10** (deploy). This replaces the "Next" line above. This replaces the "Next" line above.

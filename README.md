@@ -15,19 +15,17 @@ flies to the right partition and opens the doors. The books stay where they are.
 ## What works today
 
 - 🗄️ 3D model of the real shelf, built from plain boxes in code (no Blender, no photos)
-- 🎥 Tap a shelf: the camera zooms in, doors open, everything else fades
+- 🎥 Tap a shelf: the camera zooms in, doors open, titles appear on the spines, the found book glows
 - 🔎 Fuzzy search in Malayalam, English, or Malayalam typed in English letters (`thakazhi`)
-- 🧪 Tests for the search
-
-The books you see are **demo data**, for now.
+- ✏️ Add, edit, move, reorder, lend and delete books (Edit mode), with backup export and import
+- 📱 Installable on a phone, large-text mode, works offline for searching
+- 🧪 Tests for search and backup
 
 ## Coming next
 
-- [ ] Firebase database and working Back button
-- [ ] The found book glows on its shelf
-- [ ] Add, edit and move books
-- [ ] Offline use on dad's phone
-- [ ] Login
+- [ ] Login (the database rules are temporary)
+- [ ] "Putting a book away", "Not here?" and "Last confirmed" helpers
+- [ ] Voice search and a photo check of a shelf
 
 ## Run it
 
@@ -49,3 +47,12 @@ npm test
 Next.js · React Three Fiber · three.js · Fuse.js · Tailwind CSS
 
 The full build plan is in [`plan.md`](./plan.md).
+
+## Deploy (Vercel + Firebase)
+
+1. Create a Firebase project, add a Web app, create a Firestore database, publish `firestore.rules`.
+2. Copy `.env.example` to `.env.local` and fill it in.
+3. Import the GitHub repo in Vercel and add the same variables under Settings > Environment Variables.
+4. Deploy, then open the link on a phone and choose **Add to Home Screen**.
+
+The rules in `firestore.rules` stop allowing writes on **10 Jan 2027**. Add login before then.

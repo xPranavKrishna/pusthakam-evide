@@ -18,3 +18,8 @@ html[data-compact] { font-size: 16px; }
 body { background: var(--color-bg); color: var(--color-ink); }
 @layer base { :lang(ml) { line-height: 1.7; } } /* in a layer, so classes like leading-snug can override it */
 :focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+
+/* label above the found book: appears just after the zoom */
+@keyframes label-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.label-in { animation: label-in 0.3s 0.7s both; }
+@media (prefers-reduced-motion: reduce) { .label-in { animation: none; } }

@@ -6,6 +6,7 @@ import BookForm from "@/components/forms/BookForm";
 import MoveSheet from "@/components/shelf/MoveSheet";
 import Sheet from "@/components/ui/Sheet";
 import { downloadBackup, parseBackup } from "@/lib/backup";
+import FoundLabel from "@/components/shelf/FoundLabel";
 import DoorGrid from "@/components/shelf/DoorGrid";
 import SceneBoundary from "@/components/scene/SceneBoundary";
 import { addRecent, setLargeText, useLargeText, useRecent } from "@/lib/local";
@@ -87,6 +88,7 @@ export default function Home() {
             <SceneBoundary onError={() => setListView(true)}>
               <Scene selected={selected} onSelect={(id) => { if (!selected && Date.now() - pickedAt.current < 500) return; go(id); }} onBackground={() => selected && go(null)} />
             </SceneBoundary>
+            {selected && <FoundLabel />}
             {selected && (
               <button onClick={() => go(null)} aria-label="Zoom out to all shelves" className="absolute right-2 top-2 z-10 min-h-12 rounded-card border border-line bg-bg/90 px-3">⤢ Zoom out</button>
             )}
