@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Chilanka, Inter, Noto_Sans_Malayalam } from "next/font/google";
 import { Toaster } from "sonner";
 import ServiceWorker from "@/components/ServiceWorker";
+import TextSize from "@/components/TextSize";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-inter", display: "swap" });
@@ -15,7 +16,7 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, them
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${inter.variable} ${ml.variable} ${title.variable}`}>
-      <body suppressHydrationWarning>{children}<Toaster position="top-center" /><ServiceWorker /></body>
+      <body suppressHydrationWarning>{children}<Toaster position="top-center" /><ServiceWorker /><TextSize /></body>
     </html>
   );
 }

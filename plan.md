@@ -826,4 +826,5 @@ Big buttons (min 56px), no new packages. Write tests for the "places to check" o
 - Step 10 prepared: `.env.example`, `robots.ts` and a noindex tag (private site), README refreshed with a Deploy section. The Vercel and Firebase clicks are done by you (see the guide).
 - Step 12 built (password-only variant): one hidden family login (email in `NEXT_PUBLIC_FAMILY_EMAIL`, people type only the password), the **whole site is locked** until sign-in, stays signed in on the device, Forgot password sends the reset link to the family email, Sign out button. Rules now allow read and write only for the one UID (no date any more). Edit mode switch stays as a safety switch. Needs Firebase setup by you (see guide). Not tested against real Firebase here.
 - Order for going live: set up Firebase, test on your laptop, add the two Vercel variables and redeploy, publish the new rules last.
+- Text size: automatic. Big text (20px) on phones and tablets, normal (16px) on screens 1024px wide and up. The "Large text" box now forces big or normal on any device.
 - **Current next step: Steps 13a-13c** (putting a book away, "Not here?", last confirmed).
