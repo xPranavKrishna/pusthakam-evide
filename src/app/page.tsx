@@ -9,7 +9,7 @@ import { downloadBackup, parseBackup } from "@/lib/backup";
 import FoundLabel from "@/components/shelf/FoundLabel";
 import DoorGrid from "@/components/shelf/DoorGrid";
 import SceneBoundary from "@/components/scene/SceneBoundary";
-import { addRecent, setTextPref, useLargeText, useRecent } from "@/lib/local";
+import { addRecent, setLargeText, useLargeText, useRecent } from "@/lib/local";
 import BookCard from "@/components/shelf/BookCard";
 import ShelfHeader from "@/components/shelf/ShelfHeader";
 import ShelfStrip from "@/components/shelf/ShelfStrip";
@@ -145,7 +145,7 @@ function Library() {
         Edit mode
       </label>
       <label className="flex min-h-12 items-center gap-3 text-muted">
-        <input type="checkbox" checked={large} onChange={(e) => setTextPref(e.target.checked ? "large" : "small")} className="size-5" />
+        <input type="checkbox" checked={large} onChange={(e) => setLargeText(e.target.checked)} className="size-5" />
         Large text
       </label>
       {AUTH_MODE !== "off" && <button onClick={() => signOutFamily()} className="mt-2 min-h-12 rounded-card border border-line px-4 text-muted">Sign out</button>}

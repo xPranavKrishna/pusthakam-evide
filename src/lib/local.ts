@@ -17,17 +17,6 @@ export function addRecent(q: string) {
   set("recentSearches", JSON.stringify([q, ...list].slice(0, 5)));
 }
 
-// Text size: "auto" = big on phones and tablets, normal on laptops. The checkbox overrides it.
-export type TextPref = "auto" | "large" | "small";
-export const useTextPref = () => useRaw("textPref", "auto") as TextPref;
-export const setTextPref = (p: TextPref) => set("textPref", p);
-
-const wideSub = (cb: () => void) => { const m = window.matchMedia("(min-width: 1024px)"); m.addEventListener("change", cb); return () => m.removeEventListener("change", cb); };
-const useWide = () => useSyncExternalStore(wideSub, () => window.matchMedia("(min-width: 1024px)").matches, () => false);
-
-// What the page is really showing right now (for the checkbox)
-export function useLargeText() {
-  const pref = useTextPref();
-  const wide = useWide();
-  return pref === "large" || (pref === "auto" && !wide);
-}
+// Large text is OFF by default. Tick the box to turn it on (kept on this device).
+export const useLargeText = () => useRaw("textLarge", "0") === "1";
+export const setLargeText = (on: boolean) => set("textLarge", on ? "1" : "0");

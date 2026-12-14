@@ -28,8 +28,8 @@ function PasswordScreen() {
   };
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-sm flex-col justify-center gap-4 p-4">
-      <h1 lang="ml" className="font-title text-3xl font-normal leading-snug">പ്രിയപ്പെട്ട പുസ്തകങ്ങൾ</h1>
+    <main className="mx-auto flex min-h-dvh w-full max-w-sm flex-col justify-center gap-4 p-4">
+      <h1 lang="ml" className="font-title text-2xl font-normal leading-snug sm:text-3xl">പ്രിയപ്പെട്ട പുസ്തകങ്ങൾ</h1>
       <p className="text-muted">Enter the family password.</p>
       <form onSubmit={submit} className="flex flex-col gap-3">
         {/* helps the phone offer to remember the password */}

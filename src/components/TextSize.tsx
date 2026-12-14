@@ -1,13 +1,17 @@
 "use client";
 import { useEffect } from "react";
-import { useTextPref } from "@/lib/local";
+import { AUTH_MODE } from "@/lib/access";
+import { useAuthUser } from "@/lib/auth";
+import { useLargeText } from "@/lib/local";
 
-// Applies the text size choice to the whole page (also on the password screen)
+// Large text applies only inside the library, never on the password screen
 export default function TextSize() {
-  const pref = useTextPref();
+  const large = useLargeText();
+  const user = useAuthUser();
+  const inside = AUTH_MODE === "off" || !!user;
   useEffect(() => {
-    if (pref === "auto") document.documentElement.removeAttribute("data-text");
-    else document.documentElement.setAttribute("data-text", pref);
-  }, [pref]);
+    if (large && inside) document.documentElement.setAttribute("data-text", "large");
+    else document.documentElement.removeAttribute("data-text");
+  }, [large, inside]);
   return null;
 }
