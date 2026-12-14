@@ -824,4 +824,6 @@ Big buttons (min 56px), no new packages. Write tests for the "places to check" o
 - Titles on spines: the open shelf shows each book title sideways on its spine (white on dark, dark on light; amber book is dark text), plus one small white label above the found book. The full view stays plain colour blocks. Label is a normal page element placed by projecting the 3D point (the drei Html helper did not render here).
 - Decisions: no stickers or NFC (shelves cannot be changed); dad uses a phone or tablet, both with a camera. Added Step 13 to the plan.
 - Step 10 prepared: `.env.example`, `robots.ts` and a noindex tag (private site), README refreshed with a Deploy section. The Vercel and Firebase clicks are done by you (see the guide).
-- **Current next step: Step 10** (deploy). This replaces the "Next" line above. This replaces the "Next" line above.
+- Step 12 built (password-only variant): one hidden family login (email in `NEXT_PUBLIC_FAMILY_EMAIL`, people type only the password), the **whole site is locked** until sign-in, stays signed in on the device, Forgot password sends the reset link to the family email, Sign out button. Rules now allow read and write only for the one UID (no date any more). Edit mode switch stays as a safety switch. Needs Firebase setup by you (see guide). Not tested against real Firebase here.
+- Order for going live: set up Firebase, test on your laptop, add the two Vercel variables and redeploy, publish the new rules last.
+- **Current next step: Steps 13a-13c** (putting a book away, "Not here?", last confirmed).

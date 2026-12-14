@@ -1,8 +1,9 @@
 "use client";
 import { useSyncExternalStore } from "react";
+import { currentUser, useAuthUser } from "./auth";
 
 export type Access = { canEdit: boolean; user: { uid: string } | null; loading: boolean };
-export const AUTH_MODE = process.env.NEXT_PUBLIC_AUTH_MODE ?? "off";
+export const AUTH_MODE = process.env.NEXT_PUBLIC_AUTH_MODE ?? "off"; // "off" = no login, "password" = family password
 const KEY = "editMode";
 
 const read = () => {
@@ -25,13 +26,16 @@ function subscribe(cb: () => void) {
   return () => window.removeEventListener(KEY, cb);
 }
 
-// AUTH_MODE=off. Replace the inside of this hook with Firebase Auth in Step 12.
+// Edit mode is a safety switch (off by default). With login on, you must also be signed in.
 export function useAccess(): Access {
   const on = useSyncExternalStore(subscribe, read, () => false);
-  return { canEdit: AUTH_MODE === "off" && on, user: null, loading: false };
+  const user = useAuthUser();
+  if (AUTH_MODE === "off") return { canEdit: on, user: null, loading: false };
+  return { canEdit: !!user && on, user: user ? { uid: user.uid } : null, loading: user === undefined };
 }
 
-// Every write in data.ts calls this first. Step 12 adds the real login check here.
+// Every write in data.ts calls this first (the database rules check again on the server).
 export function assertCanWrite() {
-  if (!(AUTH_MODE === "off" && read())) throw new Error("Editing is off. Turn on Edit mode first.");
+  if (!read()) throw new Error("Editing is off. Turn on Edit mode first.");
+  if (AUTH_MODE !== "off" && !currentUser()) throw new Error("Please sign in first.");
 }

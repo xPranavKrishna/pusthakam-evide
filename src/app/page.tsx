@@ -17,7 +17,9 @@ import ResultList from "@/components/shelf/ResultList";
 import SearchBar from "@/components/shelf/SearchBar";
 import { search, type Hit } from "@/lib/search";
 import EditGate from "@/components/auth/EditGate";
+import AuthGate from "@/components/auth/AuthGate";
 import { AUTH_MODE, setEditMode, useAccess } from "@/lib/access";
+import { signOutFamily } from "@/lib/auth";
 import { importShelves, seedIfEmpty, subscribeShelves } from "@/lib/data";
 import { useStore } from "@/lib/store";
 import { go, useUrlSync } from "@/lib/urlState";
@@ -28,7 +30,7 @@ let webgl: boolean | undefined;
 const hasWebGL = () => (webgl ??= !!document.createElement("canvas").getContext("webgl2"));
 const never = () => () => {};
 
-export default function Home() {
+function Library() {
   const { query, lang, category, bookId, items, ready, shelfId: selected, setShelves } = useStore();
   const { canEdit } = useAccess();
   const [error, setError] = useState("");
@@ -147,6 +149,7 @@ export default function Home() {
         <input type="checkbox" checked={large} onChange={(e) => setLargeText(e.target.checked)} className="size-5" />
         Large text
       </label>
+      {AUTH_MODE !== "off" && <button onClick={() => signOutFamily()} className="mt-2 min-h-12 rounded-card border border-line px-4 text-muted">Sign out</button>}
       <EditGate>
         <div className="mt-2 flex flex-wrap gap-2">
           <button onClick={() => downloadBackup(useStore.getState().shelves)} className="min-h-12 rounded-card border border-line px-4">Export backup</button>
@@ -158,4 +161,8 @@ export default function Home() {
       </EditGate>
     </main>
   );
+}
+
+export default function Home() {
+  return <AuthGate><Library /></AuthGate>;
 }

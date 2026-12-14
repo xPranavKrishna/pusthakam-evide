@@ -23,7 +23,7 @@ flies to the right partition and opens the doors. The books stay where they are.
 
 ## Coming next
 
-- [ ] Login (the database rules are temporary)
+- [x] Family password login
 - [ ] "Putting a book away", "Not here?" and "Last confirmed" helpers
 - [ ] Voice search and a photo check of a shelf
 
@@ -55,4 +55,4 @@ The full build plan is in [`plan.md`](./plan.md).
 3. Import the GitHub repo in Vercel and add the same variables under Settings > Environment Variables.
 4. Deploy, then open the link on a phone and choose **Add to Home Screen**.
 
-The rules in `firestore.rules` stop allowing writes on **10 Jan 2027**. Add login before then.
+Login: set `NEXT_PUBLIC_AUTH_MODE=password` and `NEXT_PUBLIC_FAMILY_EMAIL`, create that user in Firebase Authentication, and put its UID in `firestore.rules` before publishing.
